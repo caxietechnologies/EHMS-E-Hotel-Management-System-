@@ -23,8 +23,15 @@ if %ERRORLEVEL% neq 0 (
 FOR /F "tokens=*" %%i IN ('node -v') DO SET NODE_VER=%%i
 echo [OK] Node.js %NODE_VER% found
 
+set "BACKEND_DIR=src\backend"
+if not exist "%BACKEND_DIR%\" (
+    echo [ERROR] Backend directory not found at %BACKEND_DIR%
+    pause
+    exit /b 1
+)
+
 echo.
-echo [INFO] Installing dependencies...
+echo [INFO] Installing frontend dependencies...
 call npm install
 
 if %ERRORLEVEL% neq 0 (
@@ -33,14 +40,28 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
+pushd "%BACKEND_DIR%"
+echo.
+echo [INFO] Installing backend dependencies...
+call npm install
+
+if %ERRORLEVEL% neq 0 (
+    echo [ERROR] backend npm install failed. Check your internet connection.
+    popd
+    pause
+    exit /b 1
+)
+popd
+
 echo.
 echo ╔══════════════════════════════════════════════════╗
 echo ║   Setup complete!                                ║
 echo ║                                                  ║
 echo ║   To start:  double-click start.bat             ║
-echo ║         OR:  npm start                           ║
+echo ║         OR:  npm run dev                         ║
 echo ║                                                  ║
-echo ║   Then open: http://localhost:3000               ║
+echo ║   Frontend: http://localhost:5175                ║
+echo ║   Backend : http://localhost:3001                ║
 echo ╚══════════════════════════════════════════════════╝
 echo.
 pause

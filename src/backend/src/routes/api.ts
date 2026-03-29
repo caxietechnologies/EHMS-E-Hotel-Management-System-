@@ -74,7 +74,7 @@ const bookings: Booking[] = [
 let nextBookingId = 8
 
 // ── Service Requests ──────────────────────────────────────────────────────────
-type ServiceStatus = 'pending'|'in-progress'|'completed'|'cancelled'
+type ServiceStatus = 'pending'|'in-progress'|'completed'|'cancelled'|'confirmed'
 interface ServiceRequest {
   id:number; guestName:string; room:string; type:string;
   description:string; status:ServiceStatus; scheduledTime:string;

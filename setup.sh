@@ -27,18 +27,31 @@ fi
 
 echo "✅  Node.js $(node -v) found"
 
-# Install dependencies
+# Install frontend deps (repo root)
 echo ""
-echo "📦  Installing dependencies..."
+echo "📦  Installing frontend dependencies..."
 npm install
+
+# Install backend deps
+BACKEND_DIR="src/backend"
+if [ ! -d "$BACKEND_DIR" ]; then
+  echo "❌  Backend directory not found at $BACKEND_DIR"
+  exit 1
+fi
+echo ""
+echo "📦  Installing backend dependencies..."
+(cd "$BACKEND_DIR" && npm install)
 
 echo ""
 echo "✅  Setup complete!"
 echo ""
 echo "╔══════════════════════════════════════════════════╗"
 echo "║   Start the app:                                 ║"
-echo "║     npm start                                    ║"
+echo "║     npm run dev   (frontend + backend)           ║"
+echo "║     npm run dev:frontend                         ║"
+echo "║     npm run dev:backend                          ║"
 echo "║                                                  ║"
-echo "║   Then open:  http://localhost:3000              ║"
+echo "║   Frontend: http://localhost:5175                ║"
+echo "║   Backend : http://localhost:3001                ║"
 echo "╚══════════════════════════════════════════════════╝"
 echo ""
